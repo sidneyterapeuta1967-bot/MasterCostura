@@ -1,0 +1,27 @@
+MasterCostura • Formação em corte e costura
+
+COMO ABRIR
+Extraia a pasta toda. Requer Node.js 24 ou superior com node:sqlite. Não há pacotes a instalar.
+No Windows, execute Iniciar.cmd e mantenha a janela aberta. Para iniciar sem abrir o navegador, execute node servidor.cjs nesta pasta.
+Acesse http://127.0.0.1:4176 no computador do servidor. Use sempre o mesmo endereço.
+Abrir index.html diretamente mantém apenas o modo visitante, sem acesso ao servidor.
+
+PRIMEIRO ADMINISTRADOR
+1. Ao iniciar pela primeira vez, o servidor gera App_Data/ativacao.txt.
+2. Abra Entrar e escolha Primeiro administrador. Copie o código privado desse arquivo, informe nome, e-mail e senha. O código é descartado após ativar.
+3. Entre com a conta criada. Use Admin para confirmar solicitações de cadastro, responder conversas e desativar ou reativar contas.
+4. Para testar como aluno, use outro perfil de navegador, crie uma conta e confirme o cadastro pelo painel administrativo. A aprovação é manual. Não existe envio de e-mail nem verificação da propriedade do endereço.
+5. Mensagens privadas são atualizadas a cada quatro segundos com a conversa aberta. São exibidas as 200 mensagens mais recentes. O contador no cabeçalho inclui mensagens não lidas e solicitações pendentes.
+
+APRENDIZADO
+O botão Cursos pesquisa nas 75 aulas de 18 cursos. Para seguir a ordem sugerida, use Próxima pendente. As aulas também podem ser exploradas livremente.
+Em Corte e montagem, assista à demonstração e escolha Praticar. Comece em velocidade lenta. Conduza o círculo na faixa verde com o dedo, o mouse ou as setas. A faixa representa a correção necessária para compensar o desvio do tecido. Pause para examinar a costura. Ao atingir a meta, responda à questão final.
+As oficinas de bancada combinam instruções, inspeção, cálculo ou ordenação e avaliação. Algumas exigem materiais para a execução física. O jogo avalia os exercícios digitais. A qualidade da peça real deve ser conferida com os critérios de cada aula.
+Experimente o Laboratório de pontos e moldes. A amostra de tensão e a base da saia são simulações didáticas simplificadas.
+A professora Clara utiliza orientações preparadas e regras de correção. A voz depende das opções do navegador. Mensagens são destinadas ao administrador humano.
+O caderno é individual por aula. Visitantes e usuários têm históricos separados. Para continuar em uma conta, entre antes de estudar. O título MasterCostura exige todas as aulas concluídas. Use Salvar e aguarde a confirmação antes de fechar. Não edite o mesmo progresso em duas abas ao mesmo tempo.
+
+DADOS E HOSPEDAGEM
+As contas, o caderno e as conversas ficam em App_Data/atelier.sqlite. Guarde a pasta App_Data em local privado, faça cópias com o servidor parado e preserve-a em atualizações. Não distribua essa pasta. Não há senha padrão ou recuperação por e-mail. Mantenha a senha administrativa em local seguro.
+O servidor aceita conexões somente do próprio computador. Para disponibilizar a outros dispositivos, é preciso uma implantação com HTTPS e proxy reverso para a porta local. Configure MC_ORIGIN com a origem HTTPS exata, sem barra final. MC_PORT altera a porta interna e MC_DATA indica uma pasta privada para o banco. Não publique esta pasta como site estático. Exponha somente as rotas do servidor Node.
+O servidor é voltado a uso local e pequenos grupos. O limite de autenticação é global de 30 tentativas por minuto. Notas e progresso são informativos, sem validação de certificação profissional.

@@ -1,0 +1,8 @@
+App_Data/
+*.sqlite*
+*.db
+*.zip
+*.log
+.env*
+ativacao.txt
+node_modules/

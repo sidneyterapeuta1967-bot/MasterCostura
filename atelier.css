@@ -1,0 +1,68 @@
+#sample{display:block;width:100%;height:auto;stroke:none;fill:none;background:#fffaf4;border-radius:12px}
+#modal output{float:right;color:var(--wine)}
+#modal input[type=range]{padding:0;accent-color:var(--wine)}
+#modal .modes button{min-height:38px;padding:5px}
+#modal .check{line-height:1.45;margin-bottom:12px}
+.accountBar,.modes,#trail{display:flex;align-items:center;gap:9px}
+.accountBar button,#trail button,.modes button,select{font-size:14px;height:37px;padding:0 13px}
+#account,.modes .selected{background:var(--wine);color:white}
+#account{max-width:130px;overflow:hidden}
+#mail,#trail button{border:0;background:none;color:var(--wine)}
+#trail{font-size:13px;color:var(--muted);margin:5px 0 12px;gap:14px}
+#trail progress{max-width:170px;margin:0}
+#trail button{margin-left:auto;text-align:right;line-height:1.2}
+.heading{margin-top:12px}
+#lab{padding:16px 22px 0}
+.modes select{margin-left:auto;background:white;color:inherit;border:1px solid var(--line);border-radius:10px}
+#manual{padding:14px 0 0}
+#manual .row{color:var(--wine)}
+#rail{position:relative;height:32px;margin:8px 0;background:#f2efec;border-radius:20px}
+#rail span{position:absolute;top:0;width:10%;height:100%;background:#a1d6b9;border:2px solid #438569;border-radius:12px;transform:translateX(-50%)}
+#rail.off{background:#ffe1dd}
+#rail input{position:absolute;inset:0;margin:0;appearance:none;background:none;width:100%;cursor:ew-resize;padding:0;border:none;touch-action:none}
+#rail input::-webkit-slider-thumb{appearance:none;width:22px;height:22px;background:var(--wine);border:3px solid white;border-radius:50%;box-shadow:0 1px 6px #54293566}
+#rail input::-moz-range-thumb{width:18px;height:18px;background:var(--wine);border:3px solid white;border-radius:50%}
+.zoom{overflow:auto}
+.zoom #practice{display:none}
+.zoom .board{width:min(100vw,max(355px,calc(150dvh - 420px)))}
+.entry{float:none;margin:0}
+.entry button{width:100%;margin-top:14px}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0}
+input,textarea{display:block;border-radius:10px;border:1px solid #d8ccc6;padding:12px;font:16px "Segoe UI",sans-serif;width:100%;margin-top:6px;background:#fffdfa;color:inherit}
+textarea{resize:vertical}
+#error,#feedback{color:var(--wine);font-weight:600}
+#error:empty{display:none}
+.person{border-top:1px solid var(--line);padding:16px 0;overflow-wrap:anywhere}
+#thread{max-height:36vh;overflow:auto;margin-bottom:14px}
+.bubble{background:#f2efeb;padding:12px;margin:9px 16% 9px 0;border-radius:15px 15px 15px 2px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bubble small{font-size:11px;margin-top:6px}
+.mine{margin:9px 0 9px 16%;background:var(--rose);border-radius:15px 15px 2px 15px}
+.operation{text-align:left;line-height:1.45}
+#modal:has(#list){width:min(850px,95vw)}
+#list{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+#list .course{align-content:start}
+#modal #content .course:hover{border-color:var(--wine)}
+#modal{overflow-wrap:anywhere}
+#modal .row b{flex:none}
+@media(max-width:1150px){.bar{height:auto;flex-wrap:wrap;padding-top:12px}nav{order:3;width:100%;height:50px;justify-content:space-evenly}.rank{order:1}.accountBar{order:2}}
+@media(max-width:720px){
+ #list{grid-template-columns:1fr}
+ .rank{margin-left:auto}.accountBar{width:100%;justify-content:flex-end;margin-top:6px}
+ .bar{display:grid;grid-template-columns:1fr auto}
+ .accountBar,nav{grid-column:1/-1}
+ .accountBar{justify-content:space-between}
+ #mail{padding:0}.accountBar button{height:31px}
+ #trail{display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
+ #trail progress{max-width:none}
+ #trail button{grid-column:1/-1;margin:0;padding:0;text-align:left;justify-content:start;font-size:12px}
+ .heading h1{font-size:28px}
+ .grid .board{min-width:0}
+ #lab{padding:12px 10px 0}.modes{gap:4px}.modes button,.modes select{font-size:12px;padding:0 7px}
+ .metrics{gap:8px}.metrics .metric div{gap:2px}.metrics .metric svg{display:none}
+ #demo{padding:0 7px;min-width:0}
+ #modal{padding:22px}
+ .grid:has(.repair) aside{grid-row:auto}
+ #manual small{font-size:12px}
+ #manual .row{font-size:12px}
+}
+@media(max-width:410px){#demo svg{display:none}#demo{font-size:12px}.metrics{padding:15px 8px}#reset{padding:0 5px}}

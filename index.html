@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MasterCostura • Ateliê</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="atelier.css">
+<header><div class="wrap bar">
+<div class="brand"><i data-i="scissors"></i>Master<em>Costura</em></div>
+<nav><button id="home" class="active"><i data-i="house"></i>Ateliê</button><button id="road"><i data-i="book"></i>Cursos</button><button id="stats"><i data-i="chart"></i>Meu progresso</button></nav>
+<div class="accountBar"><button id="mail">Mensagens</button><button id="account">Entrar</button></div><div class="rank"><span class="award"><i data-i="award"></i></span><div><strong id="level"></strong><small id="xp"></small></div></div>
+</div></header>
+<main class="wrap">
+<div class="courseBar"><button id="catalog">Ver todos os cursos</button><button id="outline"></button></div>
+<div id="trail"></div><section class="heading"><div><div class="kicker" id="chapter"></div><h1 id="title"></h1></div>
+<div class="actions"><button id="sound" title="Som" aria-label="Som"></button><button id="save"><i data-i="save"></i>Salvar</button></div></section>
+<div class="grid">
+<section class="panel board">
+<div id="scene">
+<canvas id="canvas" width="1200" height="800" role="img"></canvas>
+<div id="caption" hidden><img src="clara.png" alt="Professora Clara"><span id="cue" aria-live="polite"></span></div>
+<div class="badge"><span></span><b id="mode">Em prática</b></div>
+<button id="expand" aria-label="Ampliar prática" title="Ampliar prática"><i data-i="expand"></i></button>
+</div>
+<div id="lab" hidden>
+<div class="modes"><button id="watch">Demonstração</button><button id="drive">Praticar</button><select aria-label="Velocidade" id="speed"><option value=".55">Lenta</option><option value="1">Normal</option><option value="1.4">Rápida</option></select></div>
+<div id="manual" hidden><div class="row"><strong id="coach"></strong><b id="precision"></b></div>
+<div id="rail"><span id="aim"></span><input type="range" aria-label="Posição da guia" min="-100" max="100" value="0" id="wheel"></div>
+<small>Use o controle ou as setas ← → para manter o círculo na faixa verde.</small></div></div>
+<div class="metrics">
+<div class="metric"><div><i data-i="stitch"></i><span id="work">Costura</span><b id="percent"></b></div><progress id="bar" max="100"></progress></div>
+<button id="demo" class="primary"></button>
+<button id="reset" title="Reiniciar demonstração"><i data-i="reset"></i><span>Reiniciar</span></button>
+</div>
+<article id="workshop" hidden></article>
+<button class="primary" id="repairQuiz" hidden>Responder questão</button>
+<article id="practice"><h2>Agora é a sua vez</h2><p id="instructions"></p></article>
+</section>
+<aside class="panel">
+<div class="teacher"><img src="clara.png" alt=""><div><h2>Profª Clara</h2><small>Sua professora</small></div><button id="listen" title="Ouvir orientação" aria-label="Ouvir orientação"><i data-i="voice"></i></button></div>
+<div class="speech"><div id="talk" aria-live="polite"></div><button id="hint"><i data-i="bulb"></i>Pedir uma dica</button></div>
+<button id="pattern" hidden>Ver molde da peça</button>
+<button id="bench">Laboratório de pontos e moldes</button><button id="notebook">Caderno da aula</button><div class="goals"><h3>Objetivos da aula</h3><p id="goal1"></p><p id="goal2"></p><p id="goal3"></p></div>
+</aside>
+</div>
+</main>
+<dialog id="modal"><form method="dialog"><button aria-label="Fechar"><i data-i="close"></i></button></form><div id="content"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="icons.js"></script><script src="aulas.js"></script><script src="cursos.js"></script><script src="formacao.js"></script><script src="consertos.js"></script><script src="motion.js"></script><script src="pratica.js"></script><script src="game.js"></script><script src="bancada.js"></script><script src="conta.js"></script>
+</html>
