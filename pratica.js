@@ -1,9 +1,30 @@
 'use strict'
 const currentLab=()=>state.labs[state.index]
 const targetScore=()=>70+6*unit()
-const accuracy=()=>{
- const a=currentLab().samples
+const accuracy=(a=currentLab().samples)=>{
  return a.length?Math.round(a.reduce((s,x)=>s+Math.max(0,100-Math.max(0,Math.abs(x)-7)*2.6),0)/a.length):0
+}
+function showSegments(){
+ const samples=currentLab().samples
+ const parts=Array.from({length:5},(_,i)=>samples.slice(i*20,i*20+20))
+ const scores=parts.map(a=>accuracy(a))
+ const low=scores.indexOf(Math.min(...scores))
+ const worst=parts[low]
+ const right=worst.filter(x=>x>7).length
+ const left=worst.filter(x=>x< -7).length
+ const action=right>left*2?'Corrija um pouco para a esquerda.':left>right*2?'Corrija um pouco para a direita.':'Reduza a velocidade e faça movimentos menores para evitar oscilações.'
+ const tip=scores[low]===100?'Você manteve o alinhamento nos cinco trechos. Experimente a velocidade seguinte.':'Na próxima tentativa, concentre-se entre '+low*20+'% e '+(low+1)*20+'% do percurso. '+action
+ popup('Precisão por trecho','<p>'+lesson[0]+' • Média de '+accuracy()+'% • Meta de '+targetScore()+'%</p>'+
+  scores.map((score,i)=>'<p class="row">Trecho '+(i+1)+' · '+i*20+'% a '+(i+1)*20+'% <b>'+score+'%</b></p><progress aria-label="Precisão do trecho '+(i+1)+'" max="100" value="'+score+'"></progress>').join('')+
+  '<div class="speech"><strong>Profª Clara</strong><br>'+tip+'</div><button id="retrySlow">Repetir em velocidade lenta</button>'+
+  (accuracy()>=targetScore()?'<button class="primary" id="finalQuestion">Responder questão</button>':''))
+ $('retrySlow').onclick=()=>{
+  $('modal').close()
+  $('speed').value='.55'
+  $('reset').click()
+  $('demo').focus()
+ }
+ if($('finalQuestion'))$('finalQuestion').onclick=review
 }
 const targetAt=t=>Math.round((lesson[1]||1.15)*18*Math.sin((Math.abs(lesson[1])>=2?2:1)*Math.PI*t)+32*Math.sin(4*Math.PI*t))
 function deviation(t){
@@ -19,6 +40,7 @@ function refreshDrive(){
  $('aim').style.left='calc('+((target+100)/2)+'% + '+(-target*.11)+'px)'
  $('precision').textContent=accuracy()+'% de precisão'
  const complete=elapsed>=duration
+ $('segments').hidden=!complete
  const status=complete?(accuracy()>=targetScore()?'Meta alcançada!':'Refaça em ritmo lento'):Math.abs(d)<9?'Alinhado':d>0?'Mova à esquerda':'Mova à direita'
  $('coach').textContent=status
  $('rail').classList.toggle('off',Math.abs(d)>=9)
@@ -51,6 +73,14 @@ function setupLab(){
  trail()
  $('lab').hidden=!!study
  if(study)return
+ if(!$('segments')){
+  const button=document.createElement('button')
+  button.id='segments'
+  button.textContent='Ver precisão por trecho'
+  button.hidden=true
+  button.onclick=showSegments
+  $('manual').append(button)
+ }
  if(!currentLab())clearDrive()
  $('wheel').value=currentLab().position
  $('manual').hidden=!mode
