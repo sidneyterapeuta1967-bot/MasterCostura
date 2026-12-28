@@ -102,8 +102,8 @@ function trail(){
  $('trail').innerHTML='<span>'+totalDone()+' de '+lessons.length+' aulas</span><progress max="'+lessons.length+'" value="'+totalDone()+'"></progress><button id="recommend">'+(next===undefined?'MasterCostura ✓':'Próxima pendente • '+lessons[next][0])+'</button>'
  $('recommend').onclick=()=>next===undefined?$('stats').click():load(next)
 }
+const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 function catalogSearch(){
- const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
  $('search').oninput=()=>{
   const q=norm($('search').value.trim())
   $('list').hidden=!!q
@@ -143,8 +143,36 @@ function challenge(){
   })
  }
 }
-document.getElementById('notebook').onclick=()=>{
- popup('Caderno da aula','<p>'+lesson[0]+'</p><textarea id="memo" rows="7" maxlength="1500" placeholder="Anote tecido, medidas, regulagens e ajustes para a próxima prova."></textarea><button class="primary" id="storeNote">Guardar anotação</button>')
+function openNotebook(){
+ popup('Caderno da aula','<p>'+lesson[0]+'</p><textarea aria-label="Anotação desta aula" id="memo" rows="7" maxlength="1500" placeholder="Anote tecido, medidas, regulagens e ajustes para a próxima prova."></textarea><button class="primary" id="storeNote">Guardar anotação</button><details id="otherNotes"><summary></summary><input type="search" id="noteFilter" aria-label="Pesquisar anotações" placeholder="Buscar por texto, aula ou curso"><small id="noteCount" role="status"></small><div id="noteMatches"></div></details>')
  $('memo').value=state.notes[state.index]||''
  $('storeNote').onclick=()=>{state.notes[state.index]=$('memo').value;$('modal').close();save(true)}
+ const ids=courses.flatMap(g=>g.ids).filter(i=>i!==state.index&&state.notes[i]?.trim())
+ const panel=$('otherNotes')
+ panel.style.marginTop='18px'
+ panel.hidden=!ids.length
+ panel.querySelector('summary').textContent='Consultar outras anotações ('+ids.length+')'
+ panel.querySelector('summary').style.cursor='pointer'
+ function filterNotes(){
+  const q=norm($('noteFilter').value.trim())
+  const list=$('noteMatches')
+  list.replaceChildren()
+  for(const i of ids){
+   const title=groupFor(i).name+' • '+lessons[i][0]
+   if(!norm(title+' '+state.notes[i]).includes(q))continue
+   const entry=document.createElement('details')
+   const label=document.createElement('summary')
+   const body=document.createElement('p')
+   label.textContent=title
+   label.style.cssText='cursor:pointer;margin-top:14px;color:var(--wine)'
+   body.textContent=state.notes[i]
+   body.style.whiteSpace='pre-wrap'
+   entry.append(label,body)
+   list.append(entry)
+  }
+  $('noteCount').textContent=list.childElementCount?'Anotações encontradas • '+list.childElementCount:'Nenhuma anotação encontrada.'
+ }
+ $('noteFilter').oninput=filterNotes
+ panel.ontoggle=()=>{if(panel.open)filterNotes()}
 }
+document.getElementById('notebook').onclick=openNotebook
